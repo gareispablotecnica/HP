@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mundo Mágico — Harry Potter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="cursor-glow"></div>
+
+<!-- Partículas mágicas de fondo -->
+<div class="particles">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">⚡ Wizarding</a>
+    <ul>
+      <li><a href="#hero">Inicio</a></li>
+      <li><a href="#houses">Casas</a></li>
+      <li><a href="#spells">Hechizos</a></li>
+      <li><a href="#diagon">Diagon</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="hero" class="hero">
+  <div class="hero-bg" style="background-image:url('images/hogwarts.jpg')"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content reveal">
+    <p class="kicker">Bienvenido a</p>
+    <h1 class="hero-title">
+      <span>El</span> <span>Mundo</span> <span class="gold">Mágico</span>
+    </h1>
+    <p class="hero-sub">Descubre Hogwarts, sus casas, hechizos legendarios y los secretos del Callejón Diagon.</p>
+    <a href="#houses" class="btn-magic"><span>Explorar</span></a>
+  </div>
+  <div class="scroll-indicator"><span></span></div>
+</header>
+
+<!-- CASAS -->
+<section id="houses" class="section">
+  <div class="section-head reveal">
+    <p class="kicker">Las cuatro casas</p>
+    <h2>Elige tu destino</h2>
+  </div>
+  <div class="houses">
+    <article class="house gryffindor reveal" style="--c1:#7f0909;--c2:#ffc500">
+      <div class="house-inner">
+        <h3>Gryffindor</h3>
+        <p>Valentía, audacia y nobleza.</p>
+      </div>
+    </article>
+    <article class="house slytherin reveal" style="--c1:#0d6217;--c2:#aaaaaa">
+      <div class="house-inner">
+        <h3>Slytherin</h3>
+        <p>Astucia, ambición y determinación.</p>
+      </div>
+    </article>
+    <article class="house ravenclaw reveal" style="--c1:#0e1a40;--c2:#946b2d">
+      <div class="house-inner">
+        <h3>Ravenclaw</h3>
+        <p>Inteligencia, ingenio y sabiduría.</p>
+      </div>
+    </article>
+    <article class="house hufflepuff reveal" style="--c1:#ecb939;--c2:#372e29">
+      <div class="house-inner">
+        <h3>Hufflepuff</h3>
+        <p>Lealtad, paciencia y trabajo.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- HECHIZOS -->
+<section id="spells" class="section split">
+  <div class="split-img reveal">
+    <img src="images/spellbook.jpg" alt="Libro de hechizos"/>
+    <div class="img-glow"></div>
+  </div>
+  <div class="split-text reveal">
+    <p class="kicker">Magia ancestral</p>
+    <h2>Hechizos icónicos</h2>
+    <ul class="spells">
+      <li><strong>Expecto Patronum</strong><span>Conjura un protector mágico</span></li>
+      <li><strong>Wingardium Leviosa</strong><span>Hace levitar objetos</span></li>
+      <li><strong>Expelliarmus</strong><span>Desarma a tu oponente</span></li>
+      <li><strong>Lumos</strong><span>Ilumina la punta de la varita</span></li>
+      <li><strong>Alohomora</strong><span>Abre cerraduras</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- DIAGON -->
+<section id="diagon" class="section diagon">
+  <div class="diagon-bg" style="background-image:url('images/diagon.jpg')"></div>
+  <div class="diagon-overlay"></div>
+  <div class="diagon-content reveal">
+    <p class="kicker">Callejón Diagon</p>
+    <h2>Donde la magia cobra vida</h2>
+    <p>Varitas en Ollivander, túnicas en Madame Malkin, y todo lo que un mago necesita.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>⚡ Hecho con magia · Mundo Mágico © 2026</p>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Parallax hero
+  const heroBg = document.querySelector('.hero-bg');
+  const diagonBg = document.querySelector('.diagon-bg');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (heroBg) heroBg.style.transform = `translateY(${y * 0.4}px) scale(1.1)`;
+    if (diagonBg) {
+      const rect = diagonBg.parentElement.getBoundingClientRect();
+      diagonBg.style.transform = `translateY(${rect.top * -0.2}px) scale(1.1)`;
+    }
+  });
+
+  // Cursor glow
+  const glow = document.querySelector('.cursor-glow');
+  window.addEventListener('mousemove', (e) => {
+    glow.style.transform = `translate(${e.clientX - 150}px, ${e.clientY - 150}px)`;
+  });
+
+  // Nav scroll state
+  const nav = document.querySelector('.nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+</script>
+</body>
+</html>
